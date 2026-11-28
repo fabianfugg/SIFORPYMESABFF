@@ -66,7 +66,10 @@ export async function claudeJSON<T>(
   throw new Error("Sin respuesta de Claude");
 }
 
+export const hasTwilio = () => !!Deno.env.get("TWILIO_ACCOUNT_SID");
+
 export async function sendSms(to: string, body: string) {
+  if (!hasTwilio()) return { skipped: true }; // sin Twilio: el link queda en el dashboard
   const sid = env("TWILIO_ACCOUNT_SID");
   const res = await fetch(
     `https://api.twilio.com/2010-04-01/Accounts/${sid}/Messages.json`,

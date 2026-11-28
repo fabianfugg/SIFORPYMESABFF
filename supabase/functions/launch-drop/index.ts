@@ -1,7 +1,7 @@
 // Aprueba y lanza el drop: SMS + llamada saliente con ElevenLabs a cada cliente.
 // Body: { drop_id, demo_phone?, demo_name?, call?: boolean (default true), sms?: boolean (default true) }
 // demo_phone: número del juez para la demo en vivo; se crea como cliente y va primero.
-import { admin, corsHeaders, env, json, sendSms, toE164 } from "../_shared/utils.ts";
+import { admin, corsHeaders, env, hasTwilio, json, sendSms, toE164 } from "../_shared/utils.ts";
 
 async function startCall(to: string, vars: Record<string, string>) {
   const res = await fetch("https://api.elevenlabs.io/v1/convai/twilio/outbound-call", {
@@ -22,7 +22,10 @@ async function startCall(to: string, vars: Record<string, string>) {
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   try {
-    const { drop_id, demo_phone, demo_name, call = true, sms = true } = await req.json();
+    const body = await req.json();
+    const { drop_id, demo_phone, demo_name } = body;
+    const call = body.call ?? (hasTwilio() && !!Deno.env.get("ELEVENLABS_PHONE_NUMBER_ID"));
+    const sms = body.sms ?? hasTwilio();
     if (!drop_id) return json({ error: "drop_id requerido" }, 400);
     const db = admin();
 
@@ -58,13 +61,13 @@ Deno.serve(async (req) => {
     const results: unknown[] = [];
     for (const t of targets ?? []) {
       const c = t.customers;
-      if (!c?.phone) continue;
+      if (!c?.phone && (call || sms)) continue;
       const r: Record<string, unknown> = { target_id: t.id, customer: c.name };
 
       if (sms && t.message) {
         try {
-          await sendSms(c.phone, t.message);
-          await db.from("drop_targets").update({ sms_status: "enviado" }).eq("id", t.id);
+          const r0 = await sendSms(c.phone, t.message);
+          await db.from("drop_targets").update({ sms_status: "skipped" in r0 ? "sin_twilio" : "enviado" }).eq("id", t.id);
           r.sms = "enviado";
         } catch (e) {
           await db.from("drop_targets").update({ sms_status: "error" }).eq("id", t.id);
