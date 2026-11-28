@@ -1,0 +1,2 @@
+[functions.agent-tools]
+verify_jwt = false
