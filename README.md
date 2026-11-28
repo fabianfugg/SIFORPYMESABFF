@@ -1,37 +1,30 @@
-# SI FOR PYMES
+# SI FOR PYMES — Lunes, tu vendedor de super intelligence
 
-Super intelligence para automatizar ventas, inventario, pedidos y atención a clientes en tiendas y pequeñas empresas. Menos tareas repetitivas, más control del negocio.
+Tu PyME vende cada semana, sin equipo de ventas.
 
 ## El problema
 
-Muchas tiendas llevan su operación en herramientas separadas o registros manuales. Esto genera errores, falta de seguimiento y poca visibilidad de sus ventas y existencias.
+Muchos negocios chicos tienen un producto que gusta, pero no tienen vendedor ni tiempo, y viven de pedidos sueltos. La mayoría de sus clientes compran una sola vez porque nadie les vuelve a escribir.
 
 ## Nuestra propuesta
 
-Una aplicación web que centralice la operación de la tienda y use super intelligence para transformar los datos del negocio en acciones útiles.
+**Lunes** aprende el negocio con una foto del menú, cada semana arma una oferta y un mensaje personalizado para cada cliente, y con la aprobación del dueño (un solo botón) manda SMS y **llama por voz** a los clientes, toma pedidos y manda el link de pago. Todo se ve en un dashboard en tiempo real.
 
-## Alcance propuesto del MVP
+## Documentación
 
-- Gestión de productos e inventario.
-- Registro de ventas con actualización de existencias.
-- Alertas de bajo stock y sugerencias de reposición.
-- Seguimiento de pedidos y tareas operativas.
-- Resumen de ventas y recomendaciones para el encargado.
-
-## Demostración prevista
-
-1. Registrar una venta.
-2. Actualizar automáticamente el inventario.
-3. Generar una alerta si un producto alcanza su stock mínimo.
-4. Consultar indicadores y acciones sugeridas.
+- 📋 Plan, scope, arquitectura y plan de 5 horas: [`docs/PLAN.md`](docs/PLAN.md)
+- 🛠️ Prompts de construcción (Lovable): [`prompts/lovable.md`](prompts/lovable.md)
+- 🎙️ Agente de voz (ElevenLabs): [`prompts/elevenlabs-agent.md`](prompts/elevenlabs-agent.md)
 
 ## Estado del proyecto
 
-Etapa inicial del hackathon. Las funciones descritas son el alcance propuesto y todavía no están implementadas.
+En construcción durante el hackathon.
 
 ## Entrega
 
-Aplicación funcional desplegada y accesible mediante un enlace público. El enlace de demostración se agregará después del primer despliegue.
+Aplicación funcional desplegada y accesible mediante un enlace público.
+
+**Demo:** _(pegar URL de Lovable aquí)_
 
 ## Colaboración
 
